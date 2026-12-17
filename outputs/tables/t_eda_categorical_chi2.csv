@@ -1,0 +1,10 @@
+column,p_value,lowest_%,highest_%,spread_%
+OverTime,0.0,10.316,30.4965,20.1805
+JobRole,0.0,2.5,37.037,34.537
+MaritalStatus,0.0,9.8507,25.3669,15.5161
+BusinessTravel,0.0,7.8431,25.1773,17.3342
+Department,0.003,13.6874,20.7048,7.0174
+EducationField,0.0032,13.0952,25.0,11.9048
+Gender,0.2357,14.5485,16.9811,2.4326
+DepartmentGroup,0.999,15.8854,16.2602,0.3747
+PerformanceRating,1.0,15.9843,16.1572,0.173

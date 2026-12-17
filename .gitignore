@@ -1,0 +1,14 @@
+# Python'un otomatik ürettiği dosyalar
+__pycache__/
+*.pyc
+
+# Eğitilmiş modeller (büyük olabilir, kodla yeniden üretilir)
+outputs/models/*.joblib
+
+# Word/Excel geçici kilit dosyaları (dosya açıkken oluşur)
+~$*
+
+# İşletim sistemi dosyaları
+.DS_Store
+Thumbs.db
+desktop.ini

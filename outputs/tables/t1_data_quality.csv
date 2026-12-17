@@ -1,0 +1,13 @@
+Issue,Attribute(s),Count,Action
+Duplicate records,all attributes,29,Removed before train/test split
+Constant attributes,"EmployeeCount, Over18, StandardHours",3 columns,Dropped
+Identifier,EmployeeNumber,1 column,Dropped
+Missing values,MonthlyIncome,447 (29.8%),Imputed (fitted on training set)
+Missing values,CompensationEstimate,447 (29.8%),Same rows as MonthlyIncome; see Sec. 1.4
+Missing values,DistanceFromHome,76 (5.1%),Imputed
+Missing values,WorkLifeBalance,75 (5.0%),Imputed
+Hidden missing,"JobRole = ""<undefined>""",74 (4.9%),"Treated as missing, imputed"
+Out-of-range,"MonthlyIncome > 19,999",10,"Set to missing, imputed"
+Out-of-range,DistanceFromHome > 29,14,"Set to missing, imputed"
+Invalid values,"CareerTenure < 0 or ""-0""",30,See Sec. 1.4
+Consistency checks,tenure attributes vs. age,0 violations,No action needed

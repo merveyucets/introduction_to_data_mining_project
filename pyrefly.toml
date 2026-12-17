@@ -1,0 +1,8 @@
+python-interpreter-path = "C:/Python314/python.exe"
+
+# Kendi modüllerimiz (config.py, eda.py ...) code/ klasöründe
+search-path = ["code"]
+
+[errors]
+# seaborn/scipy gibi kütüphanelerin "type stubs" uyarısını gizle (kodu etkilemez)
+untyped-import = false
