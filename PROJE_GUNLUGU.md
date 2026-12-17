@@ -109,7 +109,7 @@
 | # | Soru / Engel | Kimden bekleniyor | Durum |
 |---|---|---|---|
 | Q1 | Rol dağılımı ✔ (Ü1 Merve, Ü2 Affan, Ü3 Ertuğrul, Ü4 Adnan). Temsilci kim? Soyadları ve öğrenci numaraları? | Grup | Kısmen çözüldü |
-| Q2 | Ortak klasör: Google Drive mı, GitHub mı? | Grup | Açık |
+| Q2 | Ortak klasör ✔ **GitHub:** https://github.com/merveyucets/introduction_to_data_mining_project (public). Kurulum ve git kullanımı README'de | Merve | ✅ Çözüldü (17.12) |
 | Q3 | Arşiv adı için hocaya e-posta atılacak mı? | Temsilci | Açık |
 | Q4 | Kod formatı: `.py` (önerilen) mi, notebook mu? | Grup | Açık |
 | Q5 | EDA 1.4a–c hızlı geçildi. Merve soruları (korelasyon, kategorik/sayısal testler) 18.12'de detaylı inceleyip cevaplayacak. Sonuçlar günlükte hazır, kararlar (D8, D9) değişmez | Merve | Açık (18.12) |
@@ -192,6 +192,14 @@ X_train, X_test, y_train, y_test = train_test_split(
 **Sonraki adım / başkalarından beklediğim:**
 - ...
 ```
+
+---
+
+### [17.12.2026 gece] – Merve (Ü1) – GitHub reposu açıldı
+- Proje https://github.com/merveyucets/introduction_to_data_mining_project adresine yüklendi (`main` dalı). Kod, md dosyaları, outputs, veri seti, yönerge ve ders notları dahil.
+- Eklenenler: `README.md` (ekip için kurulum, okuma sırası, git kullanımı) ve `.gitignore` (`__pycache__`, `*.joblib`, Word kilit dosyaları).
+- **Affan, Ertuğrul, Adnan:** `git clone` → `pip install -r code/requirements.txt` → README'deki okuma sırası. Göndermeden önce mutlaka `git pull`.
+- Repo **public**. Teslime kadar başka grupların görebileceği bilinerek bu tercih yapıldı.
 
 ---
 
