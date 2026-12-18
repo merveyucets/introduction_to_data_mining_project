@@ -29,19 +29,19 @@
 
 ---
 
-## Durum Panosu  _(son güncelleme: 17.12.2026 – Merve EDA 1.5a rapor figürlerini bitirdi)_
+## Durum Panosu  _(son güncelleme: 19.12.2026 – Merve EDA aşamasını bitirdi: 1.5c Dataset & EDA taslağı)_
 
 ### İlerleme
 
 > 🟩 Bitti · 🟨 Devam ediyor / sıradaki · ⬜ Başlamadı · 🟥 Engelli
 > Her kare bir alt adımı temsil ediyor (`YAPILACAKLAR.md` dosyasındaki alt başlıklar). Bir aşamayı bitiren, buradaki karesini ve aşağıdaki tabloyu güncellesin.
 
-**GENEL:** 🟩🟩🟩🟩🟩🟨⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜ **%23** (35 alt adımın 8'i bitti)
+**GENEL:** 🟩🟩🟩🟩🟩🟨⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜ **%26** (35 alt adımın 9'u bitti)
 
 | Aşama | Sorumlu | İlerleme | | Alt adımlar |
 |---|---|---|---|---|
 | 0 · Hazırlık | Herkes | 🟩🟩🟩🟩⬜⬜⬜ | 4/7 | klasörler · requirements · config.py · ortam (Merve) · ortam (Affan) · ortam (Ertuğrul) · ortam (Adnan) |
-| 1 · EDA | Merve | 🟩🟩🟩🟩🟨 | 4/5 | 1.1 genel tanıma · 1.2 sınıf dağılımı · 1.3 veri kalitesi · 1.4 ilişkiler · 1.5 çıktılar + rapor |
+| 1 · EDA | Merve | 🟩🟩🟩🟩🟩 | 5/5 | 1.1 genel tanıma · 1.2 sınıf dağılımı · 1.3 veri kalitesi · 1.4 ilişkiler · 1.5 çıktılar + rapor |
 | 2 · Preprocessing | Affan | ⬜⬜⬜⬜⬜⬜ | 0/6 | 2.1 clean · 2.2 split · 2.3 pipeline · 2.4 feature relevance · 2.5 ablation fonk. · 2.6 doğrulama + rapor |
 | 3 · Classification | Ertuğrul | ⬜⬜⬜⬜⬜ | 0/5 | 3.1 algoritma seçimi · 3.2 pipeline · 3.3 hiperparametre · 3.4 çıktılar · 3.5 rapor |
 | 4 · Evaluation | Adnan | ⬜⬜⬜⬜⬜ | 0/5 | 4.1 hazırlık · 4.2 metrikler · 4.3 grafikler · 4.4 ileri analiz · 4.5 rapor |
@@ -54,7 +54,7 @@
 |---|---|---|---|---|
 | Ortam kurulumu | Herkes | 🟨 Merve 🟩, diğerleri ⬜ | 16 Ara | Merve: Python 3.14.4, pandas 3.1.2, scikit-learn 1.10.0. Aynı sürümler kurulursa sonuçlar birebir aynı çıkar |
 | `config.py` + klasör yapısı | Merve | 🟩 Bitti | 16 Ara | `code/config.py`, `code/requirements.txt`, `outputs/`, `report/` oluşturuldu |
-| EDA + veri kalitesi | Merve | 🟨 1.1–1.4 bitti, 1.5'te (çıktılar + rapor) |  17 Ara öğle | Sütun türleri `code/eda.py` → `COLS_*` listelerinde (Affan için) |
+| EDA + veri kalitesi | Merve | 🟩 Bitti (19.12): 1.1–1.5, Introduction + Dataset & EDA taslakları `report/` içinde |  17 Ara öğle | Sütun türleri `code/eda.py` → `COLS_*` listelerinde (Affan için) |
 | `clean()` + `split()` | Affan | ⬜ | 17 Ara öğle | Ertuğrul ve Adnan bunu kullanacak |
 | `build_preprocessor()` + feature relevance | Affan | ⬜ | 17 Ara akşam | |
 | Modeller + CV + GridSearch | Ertuğrul | ⬜ | 18 Ara öğle | |
@@ -192,6 +192,59 @@ X_train, X_test, y_train, y_test = train_test_split(
 **Sonraki adım / başkalarından beklediğim:**
 - ...
 ```
+
+---
+
+### [19.12.2026] – Merve (Ü1) – 1.5c Dataset & EDA (II-A) taslağı ✅ → EDA aşaması bitti
+**Ne yaptım:**
+- `report/02_dataset_eda.md`: 326 kelime (bütçe 250–300, birleştirmede gerekirse kısaltılacak). Yapı: giriş (veri kimliği + leakage notu) → *1) Class distribution* → *2) Data quality* → *3) Relationships with attrition*.
+- Figür/tablo yerleşimi ve altyazılar hazır: **Fig. 1** (1. kısımdan sonra; (a) 1. kısımda, (b)–(d) 3. kısımda atıflı), **Table I** + **Fig. 2** (2. kısımdan sonra). Word'de ilk deneme yapıldı.
+- **Table I rapor sürümü 8 satır** (14 satırlık CSV'den birleştirilerek: constant+identifier, 4 missing → 1, 2 out-of-range → 1, CareerTenure geçersiz değerleri "Derived" satırına). Word'e yapıştırılacak metin bu konuşmada üretildi.
+
+**İlke:** Metin gerekçeyi, tablo ve figür sayıları taşır. Table I ve Fig. 1'deki sayılar metinde tekrar edilmedi.
+
+**Word'de dikkat (birleştirecek kişi için):**
+- Şablondaki **kırmızı uyarı metni** ("IEEE conference templates contain guidance text…") teslimden önce silinmeli.
+- Tablo hücreleri sola hizalı, 8 pt, yalnızca yatay çizgiler. Başlık ve altyazılar için şablon stilleri ("table head", "figure caption") kullanılsın, elle italik verilmesin.
+- Metinde LaTeX (`$\chi^2$`) kalmasın: χ², 10⁻⁹ gibi doğrudan karakterler kullanılsın.
+
+**Ekibe:**
+- **Affan:** II-A "simple imputation" ve "(Sec. II-B)" diyor, yani doldurma yönteminin ayrıntısı senin bölümünde. Giriş paragrafındaki "data-driven preprocessing steps (imputation, scaling, and balancing) were fitted exclusively on the training set" cümlesini II-B'de tekrar edersen birini kısaltalım. BusinessTravel'daki düzenli artış (%8 → %15 → %25, Fig. 1d) ordinal kodlama kararını (D13) destekliyor, II-B'de Fig. 1d'ye atıf yapabilirsin.
+- **Adnan:** Ana metrikler II-A'da "F1-score and recall of the minority class, alongside PR-AUC" olarak yazıldı (D6). III-A'daki metrik listesi bununla uyumlu olsun.
+
+**Açık kalanlar (Ü1):** Table I kodunun 8 satırlık sürüme güncellenmesi (karar bekliyor) · 1.4b `set_xlim(0, 40)` · Q5.
+
+**AI kullanımı:** Claude yapı, içerik ve dil geri bildirimi verdi, Table I'in 8 satırlık rapor sürümünü ve Fig. 1–2 altyazılarını yazdı. Metnin tamamını Merve yazdı ve geri bildirimlere göre düzeltti.
+
+---
+
+### [18.12.2026] – Merve (Ü1) – Table I düzeltmesi
+- `eda.py` → `step3d_logic_and_summary()`: Table I'e iki satır eklendi: **Derived (redundant)** (CareerTenure, CompensationEstimate) ve **Noise (uninformative)** (DepartmentGroup, SurveyScore). Action sütununda iç adım numarasına atıf yapan "See Sec. 1.4" hücreleri "Attribute dropped (derived)" olarak düzeltildi. Tablo 12 satırdan 14 satıra çıktı, sayılar değişmedi.
+- Neden: II-A'daki Data quality kısmı Table I'e atıf yapacak. Introduction'da vaat edilen "redundant or uninformative attributes" bulgusu tabloda yoktu.
+- Not: Tablo IEEE sütununda yaklaşık çeyrek sayfa kaplayabilir. Yer gerekirse 4 "Missing values" satırı birleştirilebilir (II-A yazılınca karar verilecek).
+- **Affan:** Action sütunu D8–D10 kararlarını yansıtıyor. Preprocessing'de farklı bir şey yaparsan bu sütunu birlikte güncelleyelim.
+
+---
+
+### [18.12.2026] – Merve (Ü1) – 1.5b Introduction taslağı ✅
+**Ne yaptım:**
+- `report/01_introduction.md`: 3 paragraf, 205 kelime (bütçe 180–220). Yapı: bağlam (ayrılmanın maliyeti) → problem (ikili sınıflandırma, iki zorluk: %16 dengesizlik + veri kalitesi) → amaç ve 3 katkı.
+- Literatür: `makale/` klasörüne iki makale eklendi. **Pöppel ve ark. (2026, Decision Support Systems)** uygun bulundu (maliyet 1,5–5 kat maaş; IBM/Kaggle verisinin alanda yaygınlığı; DT/RF/LR ve F1 kullanımı). Khassawneh (2026, otelcilik, SEM anketi) konuyla ilgisiz bulundu, kullanılmadı.
+
+**Aldığım kararlar:**
+- **Rapor başlığı (öneri):** *Predicting Employee Attrition under Class Imbalance: A Comparison of Classification Algorithms*. Model isimleri bilerek yazılmadı: model listesi değişirse başlık değişmesin.
+- **Bölüm yapısı (öneri):** I. Introduction · II. Dataset and Methodology (A. Dataset and EDA — *1) Class distribution, 2) Data quality, 3) Relationships with attrition*; B. Data Preprocessing; C. Classification Methods) · III. Experimental Results (A. Setup, B. Model Comparison, C. Effect of Preprocessing and Class Balancing) · IV. Discussion and Conclusion · References · Contributions of Group Members and AI Usage Statement (yönerge gereği **en sonda**). III ve IV alt başlıkları Adnan'ın, II-C Ertuğrul'un onayına açık.
+- **Atıf ilkesi:** Yalnızca okunan kaynağa atıf. "1,5–5 kat" rakamı Pöppel'e atıflandı; Pöppel'in kendi kaynaklarına ([6] Ekawati, [7] Sesil) okunmadığı için atıf yapılmadı (Gemini aksini önermişti, gerekçesi zayıf bulundu).
+- "Voluntary" kelimesi yalnızca kaynağın maliyet iddiası için kullanıldı: IBM verisi ayrılmanın gönüllü olup olmadığını belirtmiyor.
+
+**Ekibe:**
+- **Affan (References):** [1] ve [2]'nin IEEE satırları `report/01_introduction.md` sonunda. [2]'nin yazar/yıl bilgisi Kaggle sayfasından doğrulanacak.
+- **Ertuğrul / Adnan:** Introduction (ii) leakage-free karşılaştırma ve (iii) ablation vaat ediyor. Yapılamazsa birleştirmede bu maddeler çıkarılmalı. Pöppel [29] (Talebi ve ark. 2025, sistematik derleme) algoritma gerekçesi için kaynak olabilir.
+- **Adnan (Discussion):** Kaggle sayfası verinin IBM tarafından üretilmiş **kurgusal** veri olduğunu söylüyor olabilir (doğrulanacak). Pöppel'in "sentetik veri genellenebilirliği sınırlar" uyarısıyla birlikte sınırlılık olarak yazılabilir.
+
+**AI kullanımı:** Claude yapı, içerik ve dil geri bildirimi verdi. 1. ve 2. paragrafların son hali Merve'nin taslakları üzerinden Claude tarafından düzenlendi, 3. paragraf Merve'nin. [2] kaynak satırı Claude'un hafızasından yazıldı, doğrulanacak.
+
+**Sonraki adım:** 1.5c – Dataset & EDA (II-A), `report/02_dataset_eda.md`, 250–300 kelime. Önce Table I'deki "See Sec. 1.4" hücreleri düzeltilecek (✔ yapıldı, üstteki kayda bakınız).
 
 ---
 

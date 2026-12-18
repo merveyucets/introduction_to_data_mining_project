@@ -265,7 +265,7 @@
 **Bize ne verdi?** CareerTenure **türetilmiş ve bozulmuş bir kopya**, yeni bilgi taşımıyor. Tutarlılık kontrollerinden "temiz" sonucu çıktı. Bu da bir bulgu: analizin kapsamlı olduğunu gösteriyor.
 **Ne vermedi?** Mantıksal kontroller sadece **bizim aklımıza gelen** kuralları test eder. Hiç düşünmediğimiz bir çelişki varsa yakalanmaz.
 
-**Table I** (`outputs/tables/t1_data_quality.csv`, rapor başlığı önerisi: *"Data quality issues in the raw dataset (1,499 records)"*): 12 satır. Duplicate, constant, identifier, 4 missing, hidden missing, 2 out-of-range, invalid ve consistency satırlarından oluşuyor. Sayılar koddan hesaplanıyor, elle yazılmıyor.
+**Table I** (`outputs/tables/t1_data_quality.csv`, rapor başlığı önerisi: *"Data quality issues in the raw dataset (1,499 records)"*): 14 satır. Duplicate, constant, identifier, **derived, noise**, 4 missing, hidden missing, 2 out-of-range, invalid ve consistency satırlarından oluşuyor. Sayılar koddan hesaplanıyor. Yalnızca derived/noise satırlarındaki kanıt değerleri (r = 0.999, χ² p = 0.999, Mann-Whitney p = 0.74) 1.4a–c çıktılarından elle yazıldı. *(18.12 güncellemesi: derived ve noise satırları eklendi, "See Sec. 1.4" yazan iki hücre "Attribute dropped (derived)" olarak düzeltildi.)*
 
 ---
 
@@ -513,8 +513,8 @@ Ayrıntılar `PROJE_GUNLUGU.md` → Karar Kaydı bölümünde.
 
 - [ ] **1.4a–c sorularını detaylı incelemek ve cevaplamak** (PROJE_GUNLUGU → Q5). Bu dosyadaki 8–10. bölümler cevapların özetini içeriyor. Kendi yorumunla karşılaştır.
 - [ ] **1.4b grafiğine `ax.set_xlim(0, 40)` eklemek.** `step4b_categorical` içinde, `ax.axvline(...)` satırının altına.
-- [ ] **1.5b:** `report/01_introduction.md`, İngilizce, 180–220 kelime. Yapı: bağlam → problem → amaç → katkılar. Kaynak önerisini (SHRM / Allen 2008) kullanmadan önce kendin doğrula.
-- [ ] **1.5c:** `report/02_dataset_eda.md`, İngilizce, yaklaşık 300 kelime. Bölüm 19'daki cümleleri birleştirip düzenle.
+- [x] (18.12) **1.5b:** `report/01_introduction.md`, İngilizce, 180–220 kelime. Yapı: bağlam → problem → amaç → katkılar. Kaynak önerisini (SHRM / Allen 2008) kullanmadan önce kendin doğrula.
+- [x] (19.12) **1.5c:** `report/02_dataset_eda.md`, İngilizce, yaklaşık 300 kelime. Bölüm 19'daki cümleleri birleştirip düzenle.
 - [ ] İsteğe bağlı: Fig. 2'deki boş `Age` satırı ve `SurveyScore` sütunu kaldırılarak yer kazanılabilir.
 
 ---
@@ -564,6 +564,8 @@ Ayrıntılar `PROJE_GUNLUGU.md` → Karar Kaydı bölümünde.
 | Analiz kararları | Claude (seçenek sunma ve açıklama) | Yöntemlerin anlatımı (MCAR, IQR, ki-kare, Mann-Whitney, Pearson), seçeneklerin artı/eksileri | **Kararları verdi:** sütun türleri, BusinessTravel ordinal (D13), aykırı değerler için NaN yöntemi (D10). **Gizli eksik değeri (`<undefined>`) kendisi buldu** |
 | Dokümantasyon | Claude | PROJE_GUNLUGU, YAPILACAKLAR ve bu kayıt dosyasının yazımı | İçeriği yönlendirdi, kontrol etti |
 | Rapor metni | Claude | Taslak İngilizce cümleler ve Introduction yapısı önerisi | Son metni kendisi yazacak ve düzenleyecek |
+| Introduction (18.12) | Claude, Gemini | Claude: başlık seçenekleri, bölüm yapısı, iki makalenin uygunluk değerlendirmesi, taslaklara geri bildirim, 1. ve 2. paragrafların son düzenlemesi, IEEE kaynak satırları. Gemini: kaynak ekleme önerisi | Başlığı seçti (B), makaleleri buldu, üç paragrafın taslağını yazdı (3. paragraf tamamen kendisinin). Gemini ile Claude'un çelişen önerilerini (okunmamış kaynaklara atıf) karşılaştırıp karar verdi |
+| Dataset & EDA (II-A) (18–19.12) | Claude | Bölüm planı ve kelime bütçesi, her kısım için içerik önceliği ve iskelet cümle, taslaklara geri bildirim (olgu, üslup, terim tutarlılığı), Table I'e iki satır eklenmesi (`eda.py`) ve 8 satırlık rapor sürümü, Fig. 1–2 altyazıları, Word yerleşim kontrolü | Metnin tamamını kendisi yazdı ve düzeltti. Table I'e eklenen değerleri EDA sonuçlarıyla doğruladı. Word'de yerleşimi yaptı |
 
 **Örnek beyan cümlesi (son haline ekip karar verecek):**
 *"Generative AI tools were used as follows: Gemini and ChatGPT were used to summarize the assignment and draft an initial project plan; Claude was used during the exploratory data analysis to explain statistical methods, provide code templates, help debug plotting code, and suggest draft sentences. All code was executed, verified and interpreted by the group member responsible for each stage, and all analytical decisions (e.g., treatment of outliers, encoding choices) were made by the group."*

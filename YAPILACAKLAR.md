@@ -10,7 +10,7 @@
 
 ## 📊 Genel ilerleme
 
-🟩🟩🟩🟩🟩🟨⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜ **%23** (35 alt adımın 8'i bitti)
+🟩🟩🟩🟩🟩🟨⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜ **%26** (35 alt adımın 9'u bitti)
 
 🟩 Bitti · 🟨 Devam ediyor / sıradaki · ⬜ Başlamadı · 🟥 Engelli. Her bölüm başlığının yanında o bölümün çubuğu var. Ayrıntılı pano `PROJE_GUNLUGU.md` → Durum Panosu'nda.
 
@@ -123,7 +123,7 @@ threshold_analysis(model, X_train, y_train) -> best_threshold   # CV ile, test K
 
 ---
 
-## 1. Ü1 – DATASET EXPLORATION & EDA  → `code/eda.py`   🟩🟩🟩🟩🟨 4/5
+## 1. Ü1 – DATASET EXPLORATION & EDA  → `code/eda.py`   🟩🟩🟩🟩🟩 5/5
 
 **Amaç:** Veriyi tanımak, kalite sorunlarını **kanıtlarıyla** ortaya koymak ve Ü2'ye ön işleme kararları için veri sağlamak.
 **Önerilen hedef:** Bulgular 17 Aralık öğlene kadar Affan ile paylaşılır (onun kararları bunlara dayanıyor). Rapor metni 18 Aralık.
@@ -156,11 +156,12 @@ threshold_analysis(model, X_train, y_train) -> best_threshold   # CV ile, test K
 - [x] (Merve) Sayısal değişkenlerin sınıfa göre dağılımı (Age, MonthlyIncome, TotalWorkingYears, **SurveyScore**) → boxplot veya KDE
 - [x] (Merve) `SurveyScore` ve `DepartmentGroup` hedefle ilişkili mi? (Beklenti: hayır, yani gürültü)
 
-### 1.5 Çıktılar ve rapor   🟨 devam ediyor (1.5a figürler ✔ · 1.5b Introduction · 1.5c Dataset & EDA)
+### 1.5 Çıktılar ve rapor   🟩 bitti (19.12) (1.5a figürler ✔ · 1.5b Introduction ✔ · 1.5c Dataset & EDA ✔)
 - [x] (Merve) `eda.py` baştan sona hatasız çalışıyor ve tüm figürleri `outputs/figures/` klasörüne yazıyor. **Rapor figürleri:** `fig1_eda_overview.png`, `fig2_corr_compact.png` + Table I (`t1_data_quality.csv`)
 - [x] (Merve) Bulguların özeti günlüğe yazıldı (Ü2 bunu okuyacak). Her alt adımın kaydı + Karar Kaydı D8, D9, D10, D13, D15 + Sonuç Özeti
-- [ ] Rapor: **Introduction** taslağı (problem: çalışan kaybının maliyeti, amaç, katkılar), en fazla 0,35 sayfa → `report/01_introduction.md`
-- [ ] Rapor: **Dataset & EDA** paragrafı (veri tanımı, dengesizlik, ana bulgular, rapora girecek 1–2 figür), en fazla 0,5 sayfa → `report/02_dataset_eda.md`
+- [x] (Merve, 18.12) Rapor: **Introduction** taslağı (problem: çalışan kaybının maliyeti, amaç, katkılar), en fazla 0,35 sayfa → `report/01_introduction.md` (205 kelime, kaynaklar [1] Pöppel ve ark. 2026, [2] Kaggle IBM verisi)
+- [x] (Merve, 19.12) Rapor: **Dataset & EDA** paragrafı (veri tanımı, dengesizlik, ana bulgular, rapora girecek 1–2 figür), en fazla 0,5 sayfa → `report/02_dataset_eda.md` (326 kelime + Table I + Fig. 1–2 altyazılarıyla)
+- [ ] (Merve) Küçük açıklar: Table I kodu 8 satırlık rapor sürümüne güncellensin mi? · 1.4b grafiğine `ax.set_xlim(0, 40)` · Q5 (1.4a–c soruları)
 
 ---
 

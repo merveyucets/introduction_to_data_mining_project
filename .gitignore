@@ -12,3 +12,6 @@ outputs/models/*.joblib
 .DS_Store
 Thumbs.db
 desktop.ini
+
+# Telif korumalı makale (Khassawneh 2026, "All rights reserved"): public repoya konmaz
+makale/1-s2.0-S0278431926002021-main.pdf

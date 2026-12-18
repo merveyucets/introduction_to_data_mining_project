@@ -200,14 +200,17 @@ def step3d_logic_and_summary(df):
         ("Duplicate records", "all attributes", str(df.duplicated().sum()), "Removed before train/test split"),
         ("Constant attributes", "EmployeeCount, Over18, StandardHours", "3 columns", "Dropped"),
         ("Identifier", "EmployeeNumber", "1 column", "Dropped"),
+        # Kanıt değerleri 1.4a–c çıktılarından (elle yazıldı): r, χ² p, Mann-Whitney p
+        ("Derived (redundant)", "CareerTenure (r = 0.999 with YearsAtCompany), CompensationEstimate (≈1.5 × MonthlyIncome)", "2 columns", "Dropped"),
+        ("Noise (uninformative)", "DepartmentGroup (χ² p = 0.999), SurveyScore (Mann-Whitney p = 0.74)", "2 columns", "Dropped"),
         ("Missing values", "MonthlyIncome", pct(df["MonthlyIncome"].isna().sum()), "Imputed (fitted on training set)"),
-        ("Missing values", "CompensationEstimate", pct(df["CompensationEstimate"].isna().sum()), "Same rows as MonthlyIncome; see Sec. 1.4"),
+        ("Missing values", "CompensationEstimate", pct(df["CompensationEstimate"].isna().sum()), "Attribute dropped (derived)"),
         ("Missing values", "DistanceFromHome", pct(df["DistanceFromHome"].isna().sum()), "Imputed"),
         ("Missing values", "WorkLifeBalance", pct(df["WorkLifeBalance"].isna().sum()), "Imputed"),
         ("Hidden missing", 'JobRole = "<undefined>"', pct(df["JobRole"].isna().sum()), "Treated as missing, imputed"),
         ("Out-of-range", "MonthlyIncome > 19,999", str((df["MonthlyIncome"] > 19999).sum()), "Set to missing, imputed"),
         ("Out-of-range", "DistanceFromHome > 29", str((df["DistanceFromHome"] > 29).sum()), "Set to missing, imputed"),
-        ("Invalid values", 'CareerTenure < 0 or "-0"', str(n_neg + n_negzero), "See Sec. 1.4"),
+        ("Invalid values", 'CareerTenure < 0 or "-0"', str(n_neg + n_negzero), "Attribute dropped (derived)"),
         ("Consistency checks", "tenure attributes vs. age", f"{sum(checks.values())} violations", "No action needed"),
     ]
     summary = pd.DataFrame(rows, columns=["Issue", "Attribute(s)", "Count", "Action"])
