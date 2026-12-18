@@ -1,0 +1,14 @@
+# II-B. Data Preprocessing  — taslak (Affan, Ü2)
+
+> Durum: taslak bitti (19.12.2026). Bütçe ≈0,4 sayfa. Tablo ve figür yok, Table I'e atıf yapılıyor.
+> Birleştirmede kontrol: (1) "refitted within each cross-validation fold" cümlesi, `build_preprocessor()` Ertuğrul'un pipeline'ının içinde kullanıldıysa doğrudur. (2) [3] numarası geçici.
+> Yer sıkışırsa ilk kısaltılacaklar: 2)'deki iş rolü doğruluk oranı, 3)'teki min-max cümlesi.
+> AI notu: Yapay zekâdan (Claude) yararlanıldı, ayrıntısı rapordaki AI beyanında yazılacak. Kararları Affan verdi.
+
+*1) Cleaning and splitting:* Only fixed rules were applied before the split, so no model or imputation parameters were estimated from the test data. Duplicates and the eight attributes marked as dropped in Table I were removed, and the out-of-range values were set to missing. The remaining 1,470 records with 30 attributes were divided by an 80/20 stratified split, which preserves the class ratio: 1,176 training records (190 leavers, 16.2%) and 294 test records (47 leavers, 16.0%). All following steps form a scikit-learn [3] pipeline that is refitted within each cross-validation fold.
+
+*2) Imputation:* The method was chosen per attribute. MonthlyIncome was filled with the median of the employee's JobLevel, because income depends strongly on level. When known training values were hidden and re-estimated, this reduced the mean absolute error from 3,345 (overall median) to 887. DistanceFromHome does not vary notably with job level or department and received the overall median, while the ordinal WorkLifeBalance received its most frequent value. Missing JobRole values became a separate "Unknown" category, since even the best guess, based on Department and JobLevel, was correct for only 62% of known roles.
+
+*3) Encoding and scaling:* Ordinal attributes kept their order, including BusinessTravel (0–2), whose attrition rate rises steadily with travel frequency (Fig. 1d). Binary attributes were coded as 0/1 and the four nominal attributes were one-hot encoded, giving 48 input columns. Numeric and ordinal attributes were standardized for distance-based models only, as tree-based models are insensitive to scale. Standardization was preferred to min-max scaling because it is less affected by the skewed income and tenure values.
+
+*4) Feature relevance:* Mutual information with Attrition was computed on the training set and compared with a chance level obtained by shuffling the target 100 times. MonthlyIncome, OverTime, JobRole, and JobLevel scored highest, whereas DepartmentGroup and SurveyScore did not exceed chance, supporting their removal. Ten further attributes were weak in both this comparison and univariate tests. Removing them changed the cross-validated F1-score of five classifiers by at most 0.03 in either direction, within the variation between folds, so all 30 attributes were kept.

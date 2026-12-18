@@ -1,0 +1,5 @@
+Attribute,Method,Metric,Value,N_known
+MonthlyIncome,overall median,mean absolute error,3344.895,818
+MonthlyIncome,median by JobLevel,mean absolute error,886.642,818
+JobRole,overall mode,accuracy,0.23,1112
+JobRole,mode by Department + JobLevel,accuracy,0.618,1112

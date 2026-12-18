@@ -9,7 +9,7 @@ YTÜ Introduction to Data Mining dersi grup projesi. Bir çalışanın işten ay
 | Rol | Kişi | Kod dosyası |
 |---|---|---|
 | Ü1 – Dataset Exploration & EDA | Merve | `code/eda.py` ✅ |
-| Ü2 – Data Preprocessing | Affan | `code/preprocessing.py` |
+| Ü2 – Data Preprocessing | Affan | `code/preprocessing.py` ✅ |
 | Ü3 – Classification | Ertuğrul | `code/models.py` |
 | Ü4 – Model Evaluation | Adnan | `code/evaluation.py` |
 

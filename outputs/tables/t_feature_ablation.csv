@@ -1,0 +1,11 @@
+Model,Features,N_features,F1_mean,F1_std,PR_AUC_mean,PR_AUC_std
+Decision Tree,all,30,0.449,0.036,0.342,0.05
+Decision Tree,without weak,20,0.475,0.059,0.358,0.061
+Random Forest,all,30,0.485,0.058,0.517,0.056
+Random Forest,without weak,20,0.512,0.063,0.522,0.067
+Naive Bayes,all,30,0.445,0.054,0.46,0.08
+Naive Bayes,without weak,20,0.434,0.036,0.421,0.073
+KNN,all,30,0.216,0.077,0.329,0.056
+KNN,without weak,20,0.216,0.071,0.338,0.04
+Logistic Regression,all,30,0.486,0.042,0.572,0.071
+Logistic Regression,without weak,20,0.469,0.04,0.553,0.078

@@ -29,20 +29,20 @@
 
 ---
 
-## Durum Panosu  _(son güncelleme: 19.12.2026 – Merve EDA aşamasını bitirdi: 1.5c Dataset & EDA taslağı)_
+## Durum Panosu  _(son güncelleme: 19.12.2026 – Affan Preprocessing aşamasını bitirdi, sıra Ertuğrul'da)_
 
 ### İlerleme
 
 > 🟩 Bitti · 🟨 Devam ediyor / sıradaki · ⬜ Başlamadı · 🟥 Engelli
 > Her kare bir alt adımı temsil ediyor (`YAPILACAKLAR.md` dosyasındaki alt başlıklar). Bir aşamayı bitiren, buradaki karesini ve aşağıdaki tabloyu güncellesin.
 
-**GENEL:** 🟩🟩🟩🟩🟩🟨⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜ **%26** (35 alt adımın 9'u bitti)
+**GENEL:** 🟩🟩🟩🟩🟩🟩🟩🟩🟩🟨⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜ **%46** (35 alt adımın 16'sı bitti)
 
 | Aşama | Sorumlu | İlerleme | | Alt adımlar |
 |---|---|---|---|---|
-| 0 · Hazırlık | Herkes | 🟩🟩🟩🟩⬜⬜⬜ | 4/7 | klasörler · requirements · config.py · ortam (Merve) · ortam (Affan) · ortam (Ertuğrul) · ortam (Adnan) |
+| 0 · Hazırlık | Herkes | 🟩🟩🟩🟩🟩⬜⬜ | 5/7 | klasörler · requirements · config.py · ortam (Merve) · ortam (Affan) · ortam (Ertuğrul) · ortam (Adnan) |
 | 1 · EDA | Merve | 🟩🟩🟩🟩🟩 | 5/5 | 1.1 genel tanıma · 1.2 sınıf dağılımı · 1.3 veri kalitesi · 1.4 ilişkiler · 1.5 çıktılar + rapor |
-| 2 · Preprocessing | Affan | ⬜⬜⬜⬜⬜⬜ | 0/6 | 2.1 clean · 2.2 split · 2.3 pipeline · 2.4 feature relevance · 2.5 ablation fonk. · 2.6 doğrulama + rapor |
+| 2 · Preprocessing | Affan | 🟩🟩🟩🟩🟩🟩 | 6/6 | 2.1 clean · 2.2 split · 2.3 pipeline · 2.4 feature relevance · 2.5 ablation fonk. · 2.6 doğrulama + rapor |
 | 3 · Classification | Ertuğrul | ⬜⬜⬜⬜⬜ | 0/5 | 3.1 algoritma seçimi · 3.2 pipeline · 3.3 hiperparametre · 3.4 çıktılar · 3.5 rapor |
 | 4 · Evaluation | Adnan | ⬜⬜⬜⬜⬜ | 0/5 | 4.1 hazırlık · 4.2 metrikler · 4.3 grafikler · 4.4 ileri analiz · 4.5 rapor |
 | 5 · Rapor birleştirme | Herkes | ⬜⬜⬜⬜ | 0/4 | şablon + bölümler · figür/tablo · 4 sayfa kontrolü · katkı + AI beyanı + son okuma |
@@ -52,11 +52,11 @@
 
 | İş | Sorumlu | Durum | Önerilen hedef | Not |
 |---|---|---|---|---|
-| Ortam kurulumu | Herkes | 🟨 Merve 🟩, diğerleri ⬜ | 16 Ara | Merve: Python 3.14.4, pandas 3.1.2, scikit-learn 1.10.0. Aynı sürümler kurulursa sonuçlar birebir aynı çıkar |
+| Ortam kurulumu | Herkes | 🟨 Merve 🟩, Affan 🟩, diğerleri ⬜ | 16 Ara | Merve: Python 3.14.4, pandas 3.1.2, scikit-learn 1.10.0. Aynı sürümler kurulursa sonuçlar birebir aynı çıkar |
 | `config.py` + klasör yapısı | Merve | 🟩 Bitti | 16 Ara | `code/config.py`, `code/requirements.txt`, `outputs/`, `report/` oluşturuldu |
 | EDA + veri kalitesi | Merve | 🟩 Bitti (19.12): 1.1–1.5, Introduction + Dataset & EDA taslakları `report/` içinde |  17 Ara öğle | Sütun türleri `code/eda.py` → `COLS_*` listelerinde (Affan için) |
-| `clean()` + `split()` | Affan | ⬜ | 17 Ara öğle | Ertuğrul ve Adnan bunu kullanacak |
-| `build_preprocessor()` + feature relevance | Affan | ⬜ | 17 Ara akşam | |
+| `clean()` + `split()` | Affan | 🟩 Bitti (19.12) | 17 Ara öğle | Ertuğrul ve Adnan bunu kullanacak. Kullanım örneği `code/preprocessing.py` başında |
+| `build_preprocessor()` + feature relevance | Affan | 🟩 Bitti (19.12) | 17 Ara akşam | II-B taslağı ve kaynakça `report/` içinde |
 | Modeller + CV + GridSearch | Ertuğrul | ⬜ | 18 Ara öğle | |
 | Değerlendirme fonksiyonları | Adnan | ⬜ | 17 Ara | geçici modelle |
 | Test değerlendirmesi + ablation + threshold | Adnan | ⬜ | 18 Ara akşam | |
@@ -90,6 +90,11 @@
 | D13 | 16.12 | `BusinessTravel` **ordinal**: Non-Travel=0 < Travel_Rarely=1 < Travel_Frequently=2 | Seyahat sıklığında doğal bir sıra var; one-hot ile bu bilgi kaybolurdu. Metin olduğu için eşleme elle yapılmalı | Merve | 💡 Öneri (Affan uygulayacak) | |
 | D14 | 16.12 | `PerformanceRating` **ikili** (yalnızca 3 ve 4 değerleri var) | 2 değerli sütun tek 0/1 sütunla temsil edilir | Merve | 💡 Öneri | |
 | D15 | 16.12 | `JobRole` içindeki `"<undefined>"` değeri **eksik değer** sayılır: `read_csv(..., na_values=["<undefined>"])` | 74 satırda geçen gizli eksik değer, `isna()` ile yakalanmıyor. Doldurma yöntemi Affan'ın kararı: "Unknown" kategorisi / bölüm içi mod / Department+JobLevel'e göre | Merve | 💡 Öneri (Affan karar verecek) | |
+| D16 | 19.12 | Eksik `MonthlyIncome`: kişinin **JobLevel grubunun medyanı** | Bilinen maaşlar gizlenip tahmin edildi: ortalama hata 3345 → 887. Tek medyan, 5. seviyedeki birine de 4.946 yazardı | Affan | ✅ Uygulandı | |
+| D17 | 19.12 | Eksik `JobRole`: ayrı bir **"Unknown"** kategorisi (D15'in cevabı) | En iyi tahmin bile yalnızca %62 doğru. Department ve JobLevel zaten modelde, bilgi kaybı yok | Affan | ✅ Uygulandı | |
+| D18 | 19.12 | `DistanceFromHome` → medyan (7), `WorkLifeBalance` → en sık değer (3) | Başka bir sütun bunları anlamlı biçimde tahmin etmiyor | Affan | ✅ Uygulandı | |
+| D19 | 19.12 | Zayıf 10 özellik **silinmez**, 30 özelliğin hepsi kalır | 5 modelde silmenin CV F1 etkisi en fazla ±0.03 ve yönü tutarsız | Affan | ✅ Uygulandı (Ertuğrul isterse kendi modelinde deneyebilir) | |
+| D20 | 19.12 | `clean_minimal()` **kopyaları siler** (plandaki "hiçbir satırı silme"den farklı) ve `build_basic_preprocessor()` ile kullanılır | Kopyalar kalsaydı testteki 300 kişinin 11'i eğitimde de olurdu ve iki test seti farklı kişilerden oluşurdu | Affan | ✅ Uygulandı (Adnan kullanacak) | |
 
 ## Ekip Görüşleri
 
@@ -136,9 +141,12 @@
 | Mantıksal tutarlılık kontrolleri | 5 kontrol, **0 ihlal** (YAC ≤ TWY, YICR/YWCM/YSLP ≤ YAC, Age−TWY ≥ 14) | Merve, EDA 1.3d ✔ |
 | Aykırı değerler (IQR vs gerçek hata) | IQR toplam 867 değer işaretledi. Gerçek hata 24: MonthlyIncome 10 (> 19.999, 36.371–41.007), DistanceFromHome 14 (> 29, 75–86). Diğerleri doğal (sağa çarpık kıdem/maaş, dar IQR'lı TrainingTimesLastYear) | Merve, EDA 1.3c ✔ |
 | Ki-kare (eksiklik × Attrition) p-değerleri | MonthlyIncome 0.435 · DistanceFromHome 0.164 · WorkLifeBalance 0.874 · JobRole 0.389. Hepsi > 0.05, yani eksiklik hedefle ilişkisiz | Merve, EDA 1.3a ✔ |
-| Temizlik sonrası satır / sütun | | Ü2 |
-| Train / Test boyutu | | Ü2 |
-| Yes oranı (train / test) | | Ü2 |
+| Temizlik sonrası satır / sütun | 1470 / 31 (30 özellik + hedef). Pipeline sonrası 48 sütun | Affan ✔ (`preprocessing.py`) |
+| Train / Test boyutu | 1176 / 294 | Affan ✔ |
+| Yes oranı (train / test) | %16.2 (190) / %16.0 (47) | Affan ✔ |
+| Maaş doldurma hatası (train, MAE) | Genel medyan 3345 · JobLevel medyanı **887** | Affan ✔ (`t_imputation_check.csv`) |
+| JobRole tahmin doğruluğu (train) | En sık rol 0.230 · Department + JobLevel 0.618 | Affan ✔ (`t_imputation_check.csv`) |
+| En yüksek MI (train) | MonthlyIncome 0.033 · OverTime 0.029 · JobRole 0.027 · JobLevel 0.024 | Affan ✔ (`t_feature_relevance.csv`) |
 | Eksik: MonthlyIncome / CompensationEstimate / DistanceFromHome / WorkLifeBalance | 447 / 447 / 76 / 75 | Merve, EDA 1.1 ✔ |
 | Sabit sütunlar | EmployeeCount, Over18, StandardHours | Merve, EDA 1.1 ✔ |
 | Sütun türleri (kimlik-sabit / ikili / nominal / ordinal / sayısal / hedef) | 4 / 3 / 5 / 9 / 17 / 1 = 39 | Merve, EDA 1.1 ✔ |
@@ -157,6 +165,8 @@
 ---
 
 ## Geçici Veri Hazırlama (isteğe bağlı: Affan'ın kodu hazır olana kadar Ertuğrul ve Adnan kullanabilir)
+
+> ⚠️ **19.12: Artık gerek yok.** `code/preprocessing.py` hazır, aşağıdaki kodu kullanmayın.
 
 ```python
 # GEÇİCİ – Ü2'nin preprocessing.py'si hazır olunca silinecek
@@ -192,6 +202,45 @@ X_train, X_test, y_train, y_test = train_test_split(
 **Sonraki adım / başkalarından beklediğim:**
 - ...
 ```
+
+---
+
+### [19.12.2026] – Affan (Ü2) – Data Preprocessing ✅ (2.1–2.6 bitti)
+**Ne yaptım:**
+- `code/preprocessing.py`: `load_raw`, `clean`, `split`, `build_preprocessor`, `clean_minimal`, `build_basic_preprocessor`.
+- `code/feature_relevance.py`: MI + şans sınırı + 10 zayıf özelliği silme denemesi.
+- `code/imputation_check.py`: maaş ve iş rolü doldurma yöntemlerinin karşılaştırması.
+- `report/03_preprocessing.md` (II-B) ve `report/07_references.md`.
+
+**Bulgular / sayılar:**
+- 1499 × 39 → 1470 × 31. Train 1176 (190 Yes), test 294 (47 Yes). Pipeline sonrası 48 sütun, 0 eksik.
+- 10 şüpheli maaşın 9'u JobLevel 1–3'te, 5. seviyeden kimse yok. Örnek: 1. seviyede 22 yaşında biri 36.920 görünüyor, o seviyedeki diğer en yüksek maaş 4.963. Yani bunlar üst yönetici maaşı değil.
+- SurveyScore MI sıralamasında 8. ama şans sınırının altında (0.015 < 0.018). Silme kararı (D9) train verisiyle de doğrulandı.
+
+**Aldığım kararlar:** D16–D20. D4, D8, D9, D10, D13–D15 aynen uygulandı.
+
+**Plandan sapma:** `t2_preprocessing_steps.csv` üretilmedi, Table I ile aynı bilgiyi tekrar ediyordu.
+
+**Ertuğrul için:**
+```python
+from preprocessing import load_raw, clean, split, build_preprocessor
+X_train, X_test, y_train, y_test = split(clean(load_raw()))
+prep = build_preprocessor(scale=True)   # KNN, LR: True · DT, RF: False
+```
+- `prep` önceden fit edilmez, `imblearn` Pipeline'ının ilk adımı olur: prep → (SMOTE) → model. Böylece her CV fold'unda yeniden öğrenilir. II-B metni bunu söylüyor.
+- `X_test` model seçiminde kullanılmaz.
+
+**Adnan için:**
+- Ablation'ın "ön işleme yok" satırı: `split(clean_minimal(load_raw()))` + `build_basic_preprocessor()`. Test kişileri `clean()` ile birebir aynı.
+- Train üzerindeki ön denemede ham/temiz farkı küçük çıktı (F1 farkı −0.01 ile +0.02 arası). Testte de küçük çıkarsa şaşırmayın, olduğu gibi yazalım.
+- Veri **kurgusal** (Kaggle açıklamasından doğrulandı), sınırlılık olarak yazılabilir.
+
+**Merve için (öneri, dosyalarına dokunmadım):**
+- II-A'daki "supporting simple imputation" ifadesi maaş için artık tam uymuyor (D16). Örneğin: "supporting imputation from the observed values (Sec. II-B)".
+- Aralık dışı uzaklıklar için ikinci bir kanıtımız yok, "likely errors" demek daha doğru olur. Maaş için yukarıdaki JobLevel karşılaştırması ek kanıt olabilir.
+- [2] künyesi doğrulandı: yazar "Pavansubhash", yıl 2017. Düzeltilmiş hali `report/07_references.md` içinde.
+
+**AI kullanımı:** Bu aşamada yapay zekâdan (Claude) yararlanıldı, ayrıntısı rapordaki AI beyanında yazılacak. Aykırı maaşların gerçek olup olmadığını ve sütun silme gerekçelerini Affan sorguladı, ek kontroller bunun üzerine yapıldı. D16–D20 kararlarını Affan verdi.
 
 ---
 

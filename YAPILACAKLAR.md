@@ -10,7 +10,7 @@
 
 ## 📊 Genel ilerleme
 
-🟩🟩🟩🟩🟩🟨⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜ **%26** (35 alt adımın 9'u bitti)
+🟩🟩🟩🟩🟩🟩🟩🟩🟩🟨⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜ **%46** (35 alt adımın 16'sı bitti)
 
 🟩 Bitti · 🟨 Devam ediyor / sıradaki · ⬜ Başlamadı · 🟥 Engelli. Her bölüm başlığının yanında o bölümün çubuğu var. Ayrıntılı pano `PROJE_GUNLUGU.md` → Durum Panosu'nda.
 
@@ -32,16 +32,16 @@ Rapor bölümlerinin dağılımı da bir öneri. Kim neyi yazmak isterse ona gö
 
 ---
 
-## 0. ORTAK HAZIRLIK (herkes, 16 Aralık)   🟩🟩🟩🟩⬜⬜⬜ 4/7
+## 0. ORTAK HAZIRLIK (herkes, 16 Aralık)   🟩🟩🟩🟩🟩⬜⬜ 5/7
 
 ### 0.1 Ortam  _(her kişi kendi bilgisayarında)_
 | Adım | Merve | Affan | Ertuğrul | Adnan |
 |---|---|---|---|---|
-| Python 3.10+ kurulu mu: `python --version` | 🟩 3.14.4 | ⬜ | ⬜ | ⬜ |
-| Ortak proje klasörünü (Drive/GitHub) bilgisayara almak | ⬜ | ⬜ | ⬜ | ⬜ |
-| Kütüphaneleri kurmak: `python -m pip install -r code/requirements.txt` | 🟩 | ⬜ | ⬜ | ⬜ |
-| Doğrulamak: `python -c "import pandas, sklearn, imblearn, seaborn; print('OK')"` | 🟩 pandas 3.1.2, sklearn 1.10.0 | ⬜ | ⬜ | ⬜ |
-| Veriyi okuma testi (`code/` içinde): `python -c "import config, pandas as pd; print(pd.read_csv(config.DATA_PATH).shape)"` → `(1499, 39)` | 🟩 | ⬜ | ⬜ | ⬜ |
+| Python 3.10+ kurulu mu: `python --version` | 🟩 3.14.4 | 🟩 3.14.7 | ⬜ | ⬜ |
+| Ortak proje klasörünü (Drive/GitHub) bilgisayara almak | ⬜ | 🟩 | ⬜ | ⬜ |
+| Kütüphaneleri kurmak: `python -m pip install -r code/requirements.txt` | 🟩 | 🟩 | ⬜ | ⬜ |
+| Doğrulamak: `python -c "import pandas, sklearn, imblearn, seaborn; print('OK')"` | 🟩 pandas 3.1.2, sklearn 1.10.0 | 🟩 aynı sürümler | ⬜ | ⬜ |
+| Veriyi okuma testi (`code/` içinde): `python -c "import config, pandas as pd; print(pd.read_csv(config.DATA_PATH).shape)"` → `(1499, 39)` | 🟩 | 🟩 | ⬜ | ⬜ |
 
 💡 **Merve'nin karşılaştığı iki sorun:** (1) VS Code'da "New File", dosyayı o an seçili klasörde oluşturur, bu yüzden önce `code` klasörüne tıklayın. (2) `import config` içeren komutlar terminal `code/` klasöründeyken çalışır.
 
@@ -165,47 +165,47 @@ threshold_analysis(model, X_train, y_train) -> best_threshold   # CV ile, test K
 
 ---
 
-## 2. Ü2 – DATA PREPROCESSING  → `code/preprocessing.py`   ⬜⬜⬜⬜⬜⬜ 0/6
+## 2. Ü2 – DATA PREPROCESSING  → `code/preprocessing.py`   🟩🟩🟩🟩🟩🟩 6/6
 
 **Amaç:** Veriyi leakage olmadan modele hazır hale getirmek ve her kararı gerekçelendirmek.
 **Önerilen hedef:** `clean()` + `split()` 17 Aralık öğleye kadar (Ertuğrul ve Adnan bunlarla çalışacak), `build_preprocessor()` 17 Aralık akşamına kadar.
 
 ### 2.1 Split'ten ÖNCE yapılacaklar (`clean()` içinde)
-- [ ] `"NaN"` metinlerini gerçek NaN'a çevir: `pd.read_csv(..., na_values=["NaN"])`
-- [ ] Tamamen aynı satırları sil (beklenen: 29). **Neden split'ten önce?** Aynı satır hem train'e hem test'e düşerse model ezberlediği satırı "tahmin etmiş" görünür.
-- [ ] Sabit sütunları sil: `EmployeeCount`, `Over18`, `StandardHours`
-- [ ] Kimlik sütununu sil: `EmployeeNumber`
-- [ ] Türetilmiş/fazlalık sütunları sil: `CompensationEstimate` (MonthlyIncome'un kopyası, aynı satırlarda eksik), `CareerTenure` (YearsAtCompany ile r≈0.999, geçersiz değerler içeriyor)
-- [ ] Aralık dışı değerleri NaN yap: `MonthlyIncome > 19999`, `DistanceFromHome > 29`. Eşikleri **Ü1'in boxplot/IQR bulgularıyla** gerekçelendir.
-- [ ] Hedefi sayıya çevir: Yes → 1, No → 0
-- [ ] Bu adımlar sırasında **satır silmek dışında** test verisinden bilgi öğrenilmediğini doğrula (sadece sabit kurallar uygulanıyor)
+- [x] (Affan) `"NaN"` metinlerini gerçek NaN'a çevir: `pd.read_csv(..., na_values=["NaN"])`
+- [x] (Affan) Tamamen aynı satırları sil (beklenen: 29). **Neden split'ten önce?** Aynı satır hem train'e hem test'e düşerse model ezberlediği satırı "tahmin etmiş" görünür.
+- [x] (Affan) Sabit sütunları sil: `EmployeeCount`, `Over18`, `StandardHours`
+- [x] (Affan) Kimlik sütununu sil: `EmployeeNumber`
+- [x] (Affan) Türetilmiş/fazlalık sütunları sil: `CompensationEstimate` (MonthlyIncome'un kopyası, aynı satırlarda eksik), `CareerTenure` (YearsAtCompany ile r≈0.999, geçersiz değerler içeriyor)
+- [x] (Affan) Aralık dışı değerleri NaN yap: `MonthlyIncome > 19999`, `DistanceFromHome > 29`. Eşikleri **Ü1'in boxplot/IQR bulgularıyla** gerekçelendir.
+- [x] (Affan) Hedefi sayıya çevir: Yes → 1, No → 0
+- [x] (Affan) Bu adımlar sırasında **satır silmek dışında** test verisinden bilgi öğrenilmediğini doğrula (sadece sabit kurallar uygulanıyor)
 
 ### 2.2 Bölme (`split()`)
-- [ ] `train_test_split(X, y, test_size=0.2, stratify=y, random_state=42)`
-- [ ] Train ve test'te Yes oranının yaklaşık aynı olduğunu yazdırarak kontrol et
+- [x] (Affan) `train_test_split(X, y, test_size=0.2, stratify=y, random_state=42)`
+- [x] (Affan) Train ve test'te Yes oranının yaklaşık aynı olduğunu yazdırarak kontrol et
 
 ### 2.3 Ön işleme pipeline'ı (`build_preprocessor()`), yalnızca train'e fit edilir
-- [ ] Sütun gruplarını tanımla: `FEATURES_NUM`, `FEATURES_ORD`, `FEATURES_CAT` (Ü1'in tablosunu kullan)
-- [ ] Sayısal: `SimpleImputer(strategy="median")` → (scale=True ise) `StandardScaler`
-- [ ] **İleri seviye (önerilen):** `MonthlyIncome` değerini `JobLevel` grubunun medyanıyla dolduran özel bir transformer yaz. Alternatif olarak `KNNImputer` veya `IterativeImputer` kullan. Basit medyan ile karşılaştır ve kararı günlüğe yaz.
-- [ ] Ordinal (1–4, 1–5 ölçekleri): `SimpleImputer(strategy="most_frequent")` ve sayısal olarak bırak (`WorkLifeBalance` burada)
-- [ ] Nominal: `SimpleImputer(strategy="most_frequent")` → `OneHotEncoder(handle_unknown="ignore")`
-- [ ] İkili (Gender, OverTime): 0/1 (OneHot `drop="if_binary"` ile de olur)
-- [ ] `ColumnTransformer` olarak döndür. **Fit etme**: fit işlemini Ü3'ün pipeline'ı CV içinde yapacak (leakage önlemi).
+- [x] (Affan) Sütun gruplarını tanımla: `FEATURES_NUM`, `FEATURES_ORD`, `FEATURES_CAT` (Ü1'in tablosunu kullan)
+- [x] (Affan) Sayısal: `SimpleImputer(strategy="median")` → (scale=True ise) `StandardScaler`
+- [x] (Affan) **İleri seviye (önerilen):** `MonthlyIncome` değerini `JobLevel` grubunun medyanıyla dolduran özel bir transformer yaz. Alternatif olarak `KNNImputer` veya `IterativeImputer` kullan. Basit medyan ile karşılaştır ve kararı günlüğe yaz.
+- [x] (Affan) Ordinal (1–4, 1–5 ölçekleri): `SimpleImputer(strategy="most_frequent")` ve sayısal olarak bırak (`WorkLifeBalance` burada)
+- [x] (Affan) Nominal: `SimpleImputer(strategy="most_frequent")` → `OneHotEncoder(handle_unknown="ignore")`. *(Değişti, D17: eksik JobRole "Unknown" kategorisi oldu.)*
+- [x] (Affan) İkili (Gender, OverTime): 0/1 (OneHot `drop="if_binary"` ile de olur)
+- [x] (Affan) `ColumnTransformer` olarak döndür. **Fit etme**: fit işlemini Ü3'ün pipeline'ı CV içinde yapacak (leakage önlemi).
 
 ### 2.4 Feature relevance (özellik önemi)
-- [ ] **Yalnızca train verisi üzerinde**: mutual information (`mutual_info_classif`) ve kategorikler için chi² testi
-- [ ] `DepartmentGroup` ve `SurveyScore` için skorları göster. Bilgisizlerse sil, kararı ve kanıtı günlüğe yaz.
-- [ ] MI skorlarının çubuk grafiği → `f4_feature_relevance.png` (raporda yer kalmazsa sadece tablo)
+- [x] (Affan) **Yalnızca train verisi üzerinde**: mutual information (`mutual_info_classif`) ve kategorikler için chi² testi
+- [x] (Affan) `DepartmentGroup` ve `SurveyScore` için skorları göster. Bilgisizlerse sil, kararı ve kanıtı günlüğe yaz.
+- [x] (Affan) MI skorlarının çubuk grafiği → `f_feature_relevance.png` (`f4` adı EDA'da kullanıldığı için değişti; raporda yer kalmazsa sadece tablo)
 
 ### 2.5 Ablation için ek fonksiyon (Ü4 kullanacak)
-- [ ] `clean_minimal(df)`: sadece hedefi 0/1 yapar ve **hiçbir sütunu/satırı silmez**. Böylece "ön işleme yapılmasaydı ne olurdu?" sorusu ölçülebilir.
+- [x] (Affan) `clean_minimal(df)`: sadece hedefi 0/1 yapar ve **hiçbir sütunu/satırı silmez**. *(Değişti, D20: yalnızca kopyalar silinir.)* Böylece "ön işleme yapılmasaydı ne olurdu?" sorusu ölçülebilir.
 
 ### 2.6 Doğrulama, çıktılar ve rapor
-- [ ] `python preprocessing.py` çalıştırınca şunlar yazdırılmalı: temizlik öncesi/sonrası şekil, silinen sütunlar, train/test boyutları, sınıf oranları, `build_preprocessor().fit_transform(X_train)` çıktısının şekli, NaN kalmadığı
-- [ ] Ön işleme adımları tablosu → `t2_preprocessing_steps.csv` (adım | etkilenen sütun/satır | gerekçe)
-- [ ] Rapor: **Preprocessing** paragrafı, en fazla 0,4 sayfa → `report/03_preprocessing.md`
-- [ ] Rapor: **References** listesi (IEEE stili, `claude.md` Bölüm 10'daki adaylar) → `report/07_references.md`
+- [x] (Affan) `python preprocessing.py` çalıştırınca şunlar yazdırılmalı: temizlik öncesi/sonrası şekil, silinen sütunlar, train/test boyutları, sınıf oranları, `build_preprocessor().fit_transform(X_train)` çıktısının şekli, NaN kalmadığı
+- [ ] Ön işleme adımları tablosu → `t2_preprocessing_steps.csv` (adım | etkilenen sütun/satır | gerekçe). **Üretilmedi:** Table I ile aynı bilgiyi tekrar ediyordu
+- [x] (Affan) Rapor: **Preprocessing** paragrafı, en fazla 0,4 sayfa → `report/03_preprocessing.md`
+- [x] (Affan) Rapor: **References** listesi (IEEE stili, `claude.md` Bölüm 10'daki adaylar) → `report/07_references.md`
 
 ---
 
